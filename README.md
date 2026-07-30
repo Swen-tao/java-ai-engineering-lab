@@ -89,7 +89,7 @@ java-ai-engineering-lab/
 
 ## 当前 PoC
 
-- `code-review-graph`：执行中，结果将在隔离验证完成后补充。
+- `code-review-graph`：已完成 CLI 隔离验证；结论为“需要与其他代码图谱工具进一步对比”。详见 [PoC 结果](docs/github-project-research/code-review-graph/POC_RESULT.md) 与 [Codex MCP 集成建议](docs/github-project-research/code-review-graph/CODEX_MCP_INTEGRATION_PROPOSAL.md)。
 
 ## License
 
