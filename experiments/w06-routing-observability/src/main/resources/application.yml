@@ -1,0 +1,15 @@
+spring:
+  main:
+    web-application-type: none
+    banner-mode: "off"
+    log-startup-info: false
+
+# 只由 CLI 输出模式、trace、调用计数和安全错误码。
+# 不输出 SDK 请求头、options、模型原文或供应商异常正文。
+logging:
+  level:
+    root: "OFF"
+    com.swentao.lab.agent.AgentService: "INFO"
+
+# 不在配置文件插值密钥或设置默认模型。只有 --lab.live=true 且
+# LAB_ALLOW_LIVE_API=true 后，CLI 才读取 OPENAI_API_KEY / OPENAI_MODEL。
