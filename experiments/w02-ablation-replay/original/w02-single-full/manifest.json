@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "upstream_url": "https://github.com/bojieli/ai-agent-book",
+  "upstream_sha": "b8cdc9c0470836bb1e78514baeb52d831597a6ef",
+  "upstream_ref_at_acquisition": "main",
+  "upstream_experiment": "1-1",
+  "task_variant": "guarded",
+  "task_version": "ai-agent-book:1-1:guarded@b8cdc9c0470836bb1e78514baeb52d831597a6ef",
+  "task_sha256": "71226602aa43c9effc8e30903ec52583af188d22fdc13c26f4eb09cd618609dd",
+  "provider": "openai",
+  "base_url": "https://api.openai.com/v1",
+  "models": [
+    "gpt-4.1-mini-2025-04-14"
+  ],
+  "modes": [
+    "full"
+  ],
+  "schedule": [
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "mode": "full"
+    }
+  ],
+  "no_reasoning": {
+    "status": "NOT_APPLICABLE",
+    "reason": "所选 Chat Completions 快照没有原书所需的 reasoning_content。"
+  },
+  "hidden_result": "empty",
+  "temperature": 0.3,
+  "max_output_tokens": 8192,
+  "automatic_retries": 0,
+  "limits": {
+    "per_cell": 1,
+    "tasks": 1,
+    "iterations": 5,
+    "batch_seconds": 900,
+    "request_seconds": 180,
+    "max_estimated_usd": "0.25"
+  },
+  "pricing": {
+    "currency": "USD",
+    "date_verified": "2026-11-30",
+    "tier": "Standard text inference",
+    "tokens_per_price_unit": 1000000,
+    "input_estimation": "保守按未缓存输入单价。美元账单未知。",
+    "references": [
+      "https://developers.openai.com/api/docs/pricing",
+      "https://developers.openai.com/cookbook/examples/partners/model_selection_guide/model_selection_guide"
+    ]
+  },
+  "prices": {
+    "gpt-4.1-mini-2025-04-14": {
+      "input_per_million": "0.40",
+      "output_per_million": "1.60",
+      "source": "https://developers.openai.com/api/docs/models/gpt-4.1-mini"
+    }
+  },
+  "preparation_live_status": "NOT_RUN",
+  "scope": "原书工具与判卷，固定 OpenAI 四组和本地访问边界。探索性比较。",
+  "run_profile": "single-full-recovery-v1",
+  "openai_full_applicability_version": "openai-full-applicability-v1",
+  "canonical_matrix_status": "NOT_RUN"
+}
