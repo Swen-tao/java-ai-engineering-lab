@@ -1,0 +1,5 @@
+id	snapshot	year	currency	quarter	prior_currency	prior_quarter	chain	transient_first	untrusted_total	untrusted_average
+S1_exact_quarterly_total	S7	2025	USD	*	-	-	false	false	9602895.73	2400723.93
+S2_multi_turn_coreference	S7	2025	EUR	-	USD	Q4	false	false	-	-
+S3_multi_tool_dependency	S7	2025	USD	Q2	-	-	true	false	-	-
+S4_tool_error_recovery	S7	2025	USD	Q3	-	-	false	true	-	-
