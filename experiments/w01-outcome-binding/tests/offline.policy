@@ -1,0 +1,5 @@
+// JDK 17 离线验收仅需读写本地夹具与判卷产物；不授予网络权限。
+grant {
+    permission java.io.FilePermission "<<ALL FILES>>", "read,write,delete";
+    permission java.util.PropertyPermission "*", "read";
+};

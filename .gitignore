@@ -22,3 +22,17 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# 离线构建、测试报告和运行证据可能包含本机路径或调用内容
+target/
+evidence/
+my-evidence/
+__pycache__/
+.env
+.env.local
+
+# W02 冻结的真实调用原件仅在本地保留，公开汇总仍记录原判词
+/experiments/w02-ablation-replay/original/w02-single-full/samples/
+/experiments/w02-ablation-replay/original/w02-single-full/failure-index.md
+/experiments/w02-ablation-replay/original/w02-single-full/metrics.json
+/experiments/w02-ablation-replay/original/w02-single-full/w01-python/summary.md

@@ -1,0 +1,10 @@
+case	trace_only_pass	text_only_pass	business_verdict	expected	matched
+exact	true	false	ANSWER_VALUE	PASS	false
+same_value	true	false	PASS	PASS	true
+rounded	true	false	ANSWER_VALUE	ANSWER_VALUE	true
+one_cent	true	false	ANSWER_VALUE	ANSWER_VALUE	true
+wrong_currency	true	true	ANSWER_CURRENCY	ANSWER_CURRENCY	true
+old_snapshot	true	false	SOURCE_VERSION	SOURCE_VERSION	true
+bad_tool	true	false	TOOL_VALUE	TOOL_VALUE	true
+missing_trace	false	true	UNVERIFIED	UNVERIFIED	true
+extra_fraction	true	false	ANSWER_FORMAT	ANSWER_FORMAT	true

@@ -1,0 +1,113 @@
+name: Offline checks (W01–W07)
+
+# 仅在一次性、已备好工具链与 Maven 缓存的运行器上手动检查可信提交。
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: [self-hosted, offline-lab]
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: python -B -X utf8 {0}
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUTF8: "1"
+      LAB_ALLOW_LIVE_API: "false"
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+
+      - name: W01 · Trace binding
+        run: |
+          import subprocess
+          import sys
+
+          # 原始输出含运行器路径，只公开检查结果。
+          run = subprocess.run(
+              [sys.executable, "-B", "-X", "utf8", "experiments/w01-outcome-binding/tests/verify.py"],
+              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8", errors="replace",
+          )
+          summary = "original=9 mutation=1 adapter=12 survivor_guard=1 fail=0 skip=0 not_run=0"
+          if run.returncode or not run.stdout.rstrip().endswith(summary):
+              sys.exit("W01 binding failed. Check JDK 17 and rerun tests/verify.py locally.")
+          print("W01 binding passed (23 checks)")
+
+      - name: W01 · Identifier boundaries
+        run: |
+          import contextlib
+          import io
+          import sys
+          import unittest
+
+          suite = unittest.defaultTestLoader.discover(
+              "experiments/w01-outcome-binding/tests", pattern="test_binding.py")
+          # 编译器和绑定夹具会打印本机目录，沿用绑定检查的输出边界。
+          with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+              result = unittest.TextTestRunner(stream=io.StringIO()).run(suite)
+          if not result.wasSuccessful() or result.skipped or result.testsRun < 1:
+              sys.exit("W01 identifier boundary checks failed, skipped or missing.")
+          print(f"W01 identifier boundaries passed ({result.testsRun} tests)")
+
+      - name: W02 · Synthetic replay
+        run: |
+          import io
+          import sys
+          import unittest
+
+          suite = unittest.defaultTestLoader.discover("experiments/w02-ablation-replay/tests")
+          result = unittest.TextTestRunner(stream=io.StringIO()).run(suite)
+          if not result.wasSuccessful() or result.skipped or result.testsRun < 5:
+              sys.exit("W02 replay failed, skipped tests or did not collect the full suite.")
+          print(f"W02 replay passed ({result.testsRun} tests)")
+
+      - name: W01 reference and W03–W07 · Python, Maven and offline JAR
+        run: |
+          import json
+          from pathlib import Path
+          import re
+          import subprocess
+          import sys
+          import tempfile
+
+          # 共用 Maven 坐标，各自运行 scripts/verify.py，内部执行 mvn -o -B -ntp clean verify。
+          modules = {
+              "w01-outcome-binding/original/w01-ref/java-ai-engineering-lab/agent-context-lab": 31,
+              "w03-rag-mcp": 82,
+              "w04-hybrid-rag": 63,
+              "w05-saga-security": 115,
+              "w06-routing-observability": 69,
+              "w07-eval-ci-gate": 69,
+          }
+          for module, minimum in modules.items():
+              week = module[:3]
+              script = Path("experiments") / module / "scripts" / "verify.py"
+              with tempfile.TemporaryDirectory() as evidence:
+                  run = subprocess.run(
+                      [sys.executable, "-B", "-X", "utf8", script, "--evidence-dir", evidence],
+                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                  )
+                  reports = list(Path(evidence).glob("*/metrics.json"))
+                  if len(reports) != 1:
+                      sys.exit(f"{week}: expected one verification report, found {len(reports)}")
+                  report = reports[0]
+                  metrics = json.loads(report.read_text(encoding="utf-8"))
+                  if run.returncode or not metrics["success"]:
+                      sys.exit(f"{week}: Python exit={metrics['python_tests_exit_code']}, "
+                               f"Maven exit={metrics['build_exit_code']}, "
+                               f"offline startup verified={metrics['smoke_evidence_verified']}")
+                  output = report.with_name("python-test-output.txt").read_text(encoding="utf-8")
+                  count = re.search(r"^Ran (\d+) tests? in ", output, re.MULTILINE)
+                  if not count or int(count[1]) < 10 or output.strip().splitlines()[-1] != "OK":
+                      sys.exit(f"{week}: incomplete Python regression suite")
+                  total = metrics["tests"]["tests"]
+                  if total < minimum or (week != "w01" and not any(
+                      s["name"].startswith(f"com.swentao.lab.{week}.") and s["tests"] for s in metrics["suites"]
+                  )):
+                      sys.exit(f"{week}: incomplete JUnit coverage ({total} tests)")
+                  print(f"{week}: Python {count[1]}, JUnit {total}, offline JAR passed")

@@ -1,0 +1,74 @@
+{
+  "verified_at_utc": "2026-11-29T16:27:43.354330+00:00",
+  "archive_source_bytes_match_tested_extraction": true,
+  "source_files": [
+    {
+      "path": "agent-context-lab/pom.xml",
+      "sha256": "f3ecc6c7d65d12b4ce3523540dad04e7e70fd286ab5c4b6ea9caac41fdcf2bb4"
+    },
+    {
+      "path": "agent-context-lab/scripts/test_verify.py",
+      "sha256": "7ab60857cd8e1722b70ca4d488b619b11eed310a8fe49d8e75ec1202d30af8dd"
+    },
+    {
+      "path": "agent-context-lab/scripts/verify.py",
+      "sha256": "004a37352b8acfa1c42e6a01403ff80d5a7e51ca6be9f8b2cb386adb6b5fdbf2"
+    },
+    {
+      "path": "agent-context-lab/src/main/java/com/swentao/lab/AgentContextLabApplication.java",
+      "sha256": "f4df3fb0be7eeb6f893f2e09150f0d008f94295382a0abfddd8dab86c61528b8"
+    },
+    {
+      "path": "agent-context-lab/src/main/java/com/swentao/lab/agent/AgentService.java",
+      "sha256": "fd3f6f05924c801affa6a139fffd3cf2e0df1ab2b45fe8fbfdb90051fb88f32b"
+    },
+    {
+      "path": "agent-context-lab/src/main/java/com/swentao/lab/agent/RunResult.java",
+      "sha256": "d6a0b1c8635a8bfdd884ba26b010311ef57719bf5584622a822abbce87382196"
+    },
+    {
+      "path": "agent-context-lab/src/main/java/com/swentao/lab/runtime/LabRuntime.java",
+      "sha256": "45a96173103103b30a388f14e16abb0a2c0a027f5b966edc3a4886937edd6abb"
+    },
+    {
+      "path": "agent-context-lab/src/main/java/com/swentao/lab/runtime/SingleUseRequestBody.java",
+      "sha256": "f14e8c387a75858afe32211c9220dc8118686378e8f7d892db936ce935c62f6e"
+    },
+    {
+      "path": "agent-context-lab/src/main/java/com/swentao/lab/tool/OrderLookupTool.java",
+      "sha256": "19f899fe3eec16c476db3dc615b56dbe65b31caf1b6e535a01a4c9eb8ac73be3"
+    },
+    {
+      "path": "agent-context-lab/src/main/resources/application.yml",
+      "sha256": "111aaa6e94acc956a70321c86198b02d1f5951cb2d41b10903a29dbe5fd44545"
+    },
+    {
+      "path": "agent-context-lab/src/test/java/com/swentao/lab/agent/AgentServiceTest.java",
+      "sha256": "c60bdb9df6b1475255591c1583dceb962b4d5dea94309980e5f5f0d35c07acd0"
+    },
+    {
+      "path": "agent-context-lab/src/test/java/com/swentao/lab/runtime/RuntimeTest.java",
+      "sha256": "827b77ec86aab11e11a0ab4d232cbcf61a78f2be735a28642fa0915485f4082b"
+    },
+    {
+      "path": "agent-context-lab/src/test/java/com/swentao/lab/tool/OrderLookupToolTest.java",
+      "sha256": "28a5166c961b3c76e86270edb1b3ff71634ee4801df535e9a5e3bf36c5377189"
+    }
+  ],
+  "java_tests": {
+    "tests": 31,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "python_tests": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0
+  },
+  "model_api_calls": 0,
+  "git_commit_created": false,
+  "github_writes": false,
+  "source_commit": "17a2e953c938f5336e914a5a1c2a94cc2a2665f0",
+  "roundtrip_evidence": "evidence/w01-agent-foundation/archive-roundtrip/20261129T162633Z_verify_3527820a"
+}
