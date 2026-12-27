@@ -1,0 +1,23 @@
+{
+  "repository": "https://github.com/Swen-tao/java-ai-engineering-lab",
+  "branch": "main",
+  "source_commit": "17a2e953c938f5336e914a5a1c2a94cc2a2665f0",
+  "source_commit_time": "2026-07-30T06:42:00Z",
+  "issue": "https://github.com/Swen-tao/java-ai-engineering-lab/issues/2",
+  "issue_state": "open",
+  "original_files": [
+    ".gitignore",
+    "LICENSE",
+    "README.md"
+  ],
+  "work_mode": "isolated detached worktree; uncommitted local implementation",
+  "github_writes": 0,
+  "model_api_calls": 0,
+  "dependency_lock": {
+    "java": 17,
+    "spring_boot": "4.2.0",
+    "spring_ai": "2.1.0",
+    "junit_jupiter": "5.14.5"
+  },
+  "note": "API credit expiration independently checked from the requested email; private email content is not included in the source export."
+}

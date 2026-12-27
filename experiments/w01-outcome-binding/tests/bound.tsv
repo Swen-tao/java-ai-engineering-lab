@@ -1,0 +1,4 @@
+event	run_id	call_id	tool_name	tool_result_payload	final_answer
+call	run-A	call-1	quarterly_report		
+result	run-A	call-1	quarterly_report	S7,9602895.73,2400723.93	
+final	run-A				USD,9602895.73,2400723.93
